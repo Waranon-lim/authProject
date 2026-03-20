@@ -1,27 +1,29 @@
 #include <iostream>
 #include <string>
 #include <ctime>
-#include "sqlite3.h" 
+#include "sqlite3.h"
 
 using namespace std;
 
+int getHash(string pass, int tableSize) {
+    int sum = 0;
 
-string hashPassword(string password) {
-    // ตรงนี้เราจะเขียน Logic การเปลี่ยนรหัสผ่านเป็นค่าแปลกๆ
-    return password + "_hashed"; 
+    for (char c : pass)
+    {
+        sum += c;
+    }
+    int newHash = sum % tableSize;
+    return newHash;
 }
 
-int main() {
-    cout << "=== Secure Login System ===" << endl;
-    cout << "1. Register" << endl;
-    cout << "2. Login" << endl;
-    cout << "3. Exit" << endl;
-    
-    int choice;
-    cout << "Select option: ";
-    cin >> choice;
-
-    // เดี๋ยวเราจะมาเติม Switch Case และการเรียกใช้ Database ตรงนี้กันครับ
-    
+int main()
+{
+    string pass;
+    string hashTable[10];
+    cout << "Enter your password" << endl;
+    cin >> pass;
+    int afterHash = getHash(pass , 10 );
+    hashTable[afterHash] = pass;
+    cout << hashTable[afterHash] << endl;
     return 0;
 }
